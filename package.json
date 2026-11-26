@@ -1,0 +1,6 @@
+{
+  "name": "busca-oportunidades",
+  "private": true,
+  "type": "module",
+  "scripts": { "coletar": "node coletar.mjs" }
+}

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca Oportunidades — mestrado, doutorado, tutoria e concursos</title>
+<meta name="description" content="Vagas de mestrado, doutorado, tutor EaD, professor de ensino superior e concursos, a partir do blog Cursos, Concursos e Oportunidades.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d232a; --muted: #5d6670; --line: #e3e1da;
+    --acc: #1f5f8b; --acc-soft: #e4eef6; --ok: #1e7a46; --ok-soft: #e3f3ea;
+    --warn: #a35c00; --warn-soft: #fbefdc; --bad: #9a2b2b; --bad-soft: #f6e3e3; --star: #a87400; --star-soft: #fdf3d7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14181c; --card: #1c2228; --ink: #e6e9ec; --muted: #9aa4ad; --line: #2c343c;
+      --acc: #7db7e0; --acc-soft: #1f3241; --ok: #6fcf97; --ok-soft: #1b3326; --warn: #f2b25c;
+      --warn-soft: #3a2c17; --bad: #ee8b8b; --bad-soft: #3a1f1f; --star: #f2c14e; --star-soft: #3a3115; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { header { position: static; } }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 14px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .btn-atualizar { border: 1px solid var(--acc); background: var(--acc); color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .btn-atualizar { color: #10161b; } }
+  .btn-atualizar:disabled { opacity: .6; cursor: progress; }
+  .abas { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
+  .aba { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; }
+  .aba[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { .aba[aria-pressed="true"] { color: #10161b; } }
+  .aba .n { opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .filtros { display: flex; gap: 10px; align-items: center; padding: 12px 0 14px; flex-wrap: wrap; }
+  .filtros input[type=search] { flex: 1 1 240px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+  .filtros select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; max-width: 100%; }
+  .filtros label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; user-select: none; }
+  main { padding: 16px 0 40px; }
+  .contagem { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: grid; grid-template-columns: 92px minmax(0, 1fr) 172px; gap: 14px; align-items: start; }
+  .item.visto { opacity: .6; }
+  .prazo { text-align: center; border-radius: 8px; padding: 6px 4px; font-size: 12px; line-height: 1.25; background: var(--acc-soft); color: var(--acc); }
+  .prazo b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .prazo.ok { background: var(--ok-soft); color: var(--ok); }
+  .prazo.urg { background: var(--warn-soft); color: var(--warn); }
+  .prazo.fim { background: var(--bad-soft); color: var(--bad); }
+  .prazo.nd { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+  .titulo { font-weight: 600; font-size: 16px; margin: 0 0 2px; }
+  .titulo a { color: inherit; text-decoration: none; }
+  .titulo a:hover { text-decoration: underline; }
+  .linha { color: var(--muted); font-size: 13px; display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.uf { font-weight: 600; color: var(--ink); }
+  .tag.novo { background: var(--acc); border-color: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { .tag.novo { color: #10161b; } }
+  .resumo { margin: 8px 0 0; font-size: 14px; }
+  .req { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .links { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .links a { font-size: 13px; color: var(--acc); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; max-width: min(360px, 100%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .links a:hover { border-color: var(--acc); }
+  .links a.post { border-style: dashed; }
+  .acoes { display: flex; flex-direction: column; gap: 6px; }
+  .acoes button { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; text-align: left; white-space: nowrap; }
+  .acoes button .ic { font-size: 15px; width: 16px; text-align: center; }
+  .acoes button:hover { border-color: var(--muted); color: var(--ink); }
+  .acoes button[aria-pressed="true"].fav { color: var(--star); border-color: var(--star); background: var(--star-soft); }
+  .acoes button[aria-pressed="true"].vis { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+  mark { background: #ffe58a; color: #1d232a; border-radius: 2px; }
+  .vazio { text-align: center; color: var(--muted); padding: 50px 0; }
+  footer { color: var(--muted); font-size: 13px; padding: 0 0 40px; }
+  footer a { color: var(--acc); }
+  @media (max-width: 720px) {
+    .item { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 12px; }
+    .wrap { padding: 0 12px; }
+    .filtros select { flex: 1 1 140px; }
+    .filtros input[type=search] { flex-basis: 100%; }
+    .acoes { flex-direction: row; grid-column: 1 / -1; }
+    .acoes button { flex: 1; justify-content: center; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topo">
+      <h1>Busca Oportunidades</h1>
+      <div class="status">
+        <span id="status" aria-live="polite">Carregando…</span>
+        <button class="btn-atualizar" id="atualizar" type="button" title="Consulta o blog agora e traz o que saiu depois da última atualização automática">↻ Atualizar agora</button>
+      </div>
+    </div>
+    <div class="abas" role="group" aria-label="Categoria" id="abas"></div>
+    <div class="filtros">
+      <input type="search" id="q" placeholder="Buscar (ex.: UFMA educação, história, UAB)" autocomplete="off">
+      <select id="uf" aria-label="Unidade da federação"></select>
+      <select id="status-filtro" aria-label="Situação">
+        <option value="abertas">Inscrições abertas</option>
+        <option value="abertas_nd">Abertas + sem prazo identificado</option>
+        <option value="todas">Todas</option>
+        <option value="encerradas">Encerradas</option>
+      </select>
+      <select id="ordem" aria-label="Ordenar">
+        <option value="prazo">Prazo mais próximo</option>
+        <option value="recente">Mais recentes</option>
+      </select>
+      <label><input type="checkbox" id="soFav"> Só favoritos</label>
+      <label><input type="checkbox" id="ocultarVistos"> Ocultar os já vistos</label>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="contagem" id="contagem"></p>
+  <div id="lista"></div>
+</main>
+<footer class="wrap">
+  Fonte: <a href="https://vejahistoria1.blogspot.com/" target="_blank" rel="noopener">Cursos, Concursos e Oportunidades</a>.
+  A lista é atualizada sozinha a cada 5 minutos; o botão "Atualizar agora" consulta o blog na hora.
+  Prazo, UF e categoria são lidos automaticamente do texto do post: confirme sempre no edital oficial antes de se inscrever.
+  <br>★ Favoritar e ✓ Já vi ficam salvos só neste aparelho/navegador.
+</footer>
+<script type="module">
+import { montar, urlFeed } from "./regras.js";
+
+const CATS = [
+  ["mestrado", "Mestrado"], ["doutorado", "Doutorado"], ["tutor", "Tutor / EaD"],
+  ["superior", "Professor Ensino Superior"], ["concursos", "Demais concursos"],
+  ["posdoc", "Pós-doutorado"], ["outros", "Outros posts"], ["todas", "Tudo"],
+];
+const NOMES_UF = { AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia", CE: "Ceará",
+  DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MT: "Mato Grosso",
+  MS: "Mato Grosso do Sul", MG: "Minas Gerais", PA: "Pará", PB: "Paraíba", PR: "Paraná", PE: "Pernambuco",
+  PI: "Piauí", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RS: "Rio Grande do Sul", RO: "Rondônia",
+  RR: "Roraima", SC: "Santa Catarina", SP: "São Paulo", SE: "Sergipe", TO: "Tocantins" };
+const CINCO_MIN = 5 * 60 * 1000;
+const DIA = 86400000;
+
+const $ = id => document.getElementById(id);
+const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
+const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const marcas = ler("buscaop", { fav: {}, visto: {} });
+let aba = ler("buscaop_aba", "doutorado");
+let ufSel = ler("buscaop_uf", "");
+let base = { atualizado: null, posts: [] };   // docs/dados.json (GitHub Actions)
+let aoVivo = ler("buscaop_aovivo", {});        // posts trazidos direto do blog pelo navegador
+let posts = [];
+let ultimaConsulta = null, consultando = false, msgConsulta = "";
+
+const hojeISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const diasAte = iso => Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(hojeISO() + "T00:00:00Z")) / DIA);
+const menosDias = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") - n * DIA).toISOString().slice(0, 10);
+const semAcento = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dataBR = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+const hora = d => d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const quando = iso => { const d = new Date(iso); return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + hora(d); };
+const rotuloUF = uf => uf === "BR" ? "Nacional" : uf || "UF ?";
+
+// ------------------------------------------------------------ dados
+
+function juntar() {
+  const doServidor = new Map(base.posts.map(p => [p.id, p]));
+  // o que veio ao vivo e o servidor já tem (na mesma versão) não precisa mais ficar guardado
+  for (const [id, p] of Object.entries(aoVivo)) {
+    const s = doServidor.get(id);
+    if (s && s.atualizado >= p.atualizado) delete aoVivo[id];
+  }
+  gravar("buscaop_aovivo", aoVivo);
+  const todos = new Map(doServidor);
+  for (const p of Object.values(aoVivo)) todos.set(p.id, p);
+  const limiteNovo = menosDias(hojeISO(), 2);
+  posts = [...todos.values()].map(p => ({
+    ...p,
+    novo: p.publicado >= limiteNovo || !!aoVivo[p.id],
+    _busca: semAcento([p.titulo, p.resumo, p.requisitos, p.bolsa, NOMES_UF[p.uf] || ""].join(" ")),
+  }));
+}
+
+async function carregarBase() {
+  try {
+    const r = await fetch("dados.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    base = await r.json();
+  } catch (e) {
+    console.warn("Sem dados.json; só a consulta direta ao blog vai alimentar a lista.", e);
+  }
+}
+
+// O feed do Blogger não libera CORS, mas aceita JSONP (alt=json-in-script).
+let seq = 0;
+function jsonp(url) {
+  return new Promise((ok, falha) => {
+    const nome = "__feed" + (++seq) + "_" + Date.now();
+    const tag = document.createElement("script");
+    const tempo = setTimeout(() => { limpar(); falha(new Error("o blog demorou a responder")); }, 20000);
+    function limpar() { clearTimeout(tempo); delete window[nome]; tag.remove(); }
+    window[nome] = dados => { limpar(); ok(dados); };
+    tag.onerror = () => { limpar(); falha(new Error("não consegui falar com o blog")); };
+    tag.src = url.replace("callback=CB", "callback=" + nome);
+    document.head.appendChild(tag);
+  });
+}
+
+/** Busca no blog os posts mais novos que a base do servidor e guarda os que faltam. */
+async function consultarBlog() {
+  const maisNovo = base.posts.reduce((m, p) => (p.publicado > m ? p.publicado : m), "");
+  const desde = maisNovo ? menosDias(maisNovo, 2) : menosDias(hojeISO(), 60);
+  const conhecidos = new Map(base.posts.map(p => [p.id, p.atualizado]));
+  let novos = 0;
+  for (let inicio = 1, pagina = 0; pagina < 15; pagina++) {
+    const dados = await jsonp(urlFeed({ desde, inicio, formato: "json-in-script", callback: "CB" }));
+    const lote = dados.feed?.entry || [];
+    if (!lote.length) break;
+    for (const entrada of lote) {
+      const p = montar(entrada);
+      if (conhecidos.get(p.id) === p.atualizado) continue;
+      if (!aoVivo[p.id]) novos++;
+      aoVivo[p.id] = p;
+    }
+    inicio += lote.length;
+    if (inicio > Number(dados.feed["openSearch$totalResults"]?.$t || 0)) break;
+  }
+  return novos;
+}
+
+async function atualizar({ manual = false } = {}) {
+  if (consultando) return;
+  consultando = true;
+  $("atualizar").disabled = true;
+  $("atualizar").textContent = "Consultando o blog…";
+  try {
+    await carregarBase();
+    juntar(); render();
+    const novos = await consultarBlog();
+    ultimaConsulta = new Date();
+    msgConsulta = novos ? `${novos} post(s) novo(s) trazido(s) agora` : (manual ? "nenhum post novo" : "");
+  } catch (e) {
+    msgConsulta = "falhou a consulta ao blog (" + e.message + ")";
+  } finally {
+    consultando = false;
+    $("atualizar").disabled = false;
+    $("atualizar").textContent = "↻ Atualizar agora";
+    juntar(); render();
+  }
+}
+
+// ------------------------------------------------------------ filtros e lista
+
+function situacao(p) {
+  if (!p.prazo) return "nd";
+  return diasAte(p.prazo) >= 0 ? "aberta" : "encerrada";
+}
+
+function filtrar(cat, ignorarUF) {
+  const st = $("status-filtro").value;
+  const termos = semAcento($("q").value).split(/\s+/).filter(Boolean);
+  const soFav = $("soFav").checked, ocultar = $("ocultarVistos").checked;
+  return posts.filter(p => {
+    if (cat !== "todas" && !p.categorias.includes(cat)) return false;
+    const s = situacao(p);
+    if (st === "abertas" && s !== "aberta") return false;
+    if (st === "abertas_nd" && s === "encerrada") return false;
+    if (st === "encerradas" && s !== "encerrada") return false;
+    if (!ignorarUF && ufSel && (ufSel === "?" ? p.uf : p.uf !== ufSel)) return false;
+    if (soFav && !marcas.fav[p.id]) return false;
+    if (ocultar && marcas.visto[p.id]) return false;
+    return termos.every(t => p._busca.includes(t));
+  });
+}
+
+function caixaPrazo(p) {
+  if (!p.prazo) return `<div class="prazo nd">prazo<br>no edital</div>`;
+  const d = diasAte(p.prazo);
+  if (d < 0) return `<div class="prazo fim">encerrou<b>${dataBR(p.prazo).slice(0, 5)}</b></div>`;
+  const txt = d === 0 ? "último dia" : d === 1 ? "falta 1 dia" : `faltam ${d} dias`;
+  return `<div class="prazo ${d <= 5 ? "urg" : "ok"}">até<b>${dataBR(p.prazo).slice(0, 5)}</b>${txt}</div>`;
+}
+
+function varios(p) {
+  const futuros = (p.prazos || []).filter(d => diasAte(d) >= 0);
+  if (futuros.length < 2) return "";
+  return `<span title="${futuros.map(dataBR).join(", ")}">⏳ ${futuros.length} prazos: o 1º fecha ${dataBR(futuros[0]).slice(0, 5)}</span>`;
+}
+
+function destacar(texto, termos) {
+  let h = esc(texto);
+  for (const t of termos) {
+    if (t.length < 3) continue;
+    h = h.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+  }
+  return h;
+}
+
+const host = url => { try { return new URL(url).hostname; } catch { return "link"; } };
+
+function cartao(p, termos) {
+  const tags = p.categorias.filter(c => c !== "outros").map(c => {
+    const nome = CATS.find(x => x[0] === c)?.[1] || c;
+    const mod = c === "superior" ? (p.modalidade === "efetivo" ? " · efetivo (concurso)" : " · substituto/visitante") : "";
+    return `<span class="tag">${nome}${mod}</span>`;
+  }).join("");
+  const links = p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.url)}">${esc(l.rotulo || host(l.url))}</a>`).join("");
+  const fav = !!marcas.fav[p.id], vis = !!marcas.visto[p.id];
+  return `<article class="item ${vis ? "visto" : ""}">
+    ${caixaPrazo(p)}
+    <div>
+      <h2 class="titulo"><a href="${esc(p.post)}" target="_blank" rel="noopener">${destacar(p.titulo, termos)}</a></h2>
+      <div class="linha">
+        <span class="tag uf" title="${esc(NOMES_UF[p.uf] || (p.uf === "BR" ? "Nacional / órgão federal" : "UF não identificada"))}">${rotuloUF(p.uf)}</span>
+        <span>publicado ${dataBR(p.publicado)}</span>
+        ${p.bolsa ? `<span>💰 ${esc(p.bolsa)}</span>` : ""}
+        ${varios(p)}
+        ${p.novo ? `<span class="tag novo">novo</span>` : ""}${tags}
+      </div>
+      <p class="resumo">${destacar(p.resumo, termos)}…</p>
+      ${p.requisitos ? `<p class="req"><b>Requisitos:</b> ${esc(p.requisitos)}</p>` : ""}
+      <div class="links">${links}<a class="post" href="${esc(p.post)}" target="_blank" rel="noopener">Ler o post completo no blog →</a></div>
+    </div>
+    <div class="acoes">
+      <button class="fav" type="button" aria-pressed="${fav}" data-fav="${p.id}" title="Guarde para achar depois com o filtro &quot;Só favoritos&quot;">
+        <span class="ic">${fav ? "★" : "☆"}</span>${fav ? "Favorito" : "Favoritar"}</button>
+      <button class="vis" type="button" aria-pressed="${vis}" data-vis="${p.id}" title="Marque o que você já leu; dá para esconder com &quot;Ocultar os já vistos&quot;">
+        <span class="ic">${vis ? "✓" : "○"}</span>${vis ? "Já vi" : "Marcar como visto"}</button>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const termos = semAcento($("q").value).split(/\s+/).filter(Boolean);
+  $("abas").innerHTML = CATS.map(([id, nome]) =>
+    `<button class="aba" type="button" aria-pressed="${id === aba}" data-aba="${id}">${nome}<span class="n">${filtrar(id).length}</span></button>`
+  ).join("");
+
+  // seletor de UF com a contagem da aba atual (respeitando os outros filtros)
+  const porUF = {};
+  filtrar(aba, true).forEach(p => { const k = p.uf || "?"; porUF[k] = (porUF[k] || 0) + 1; });
+  const ordemUF = Object.keys(NOMES_UF).sort((a, b) => NOMES_UF[a].localeCompare(NOMES_UF[b], "pt"));
+  $("uf").innerHTML = [`<option value="">Todas as UFs</option>`,
+    `<option value="BR">Nacional / órgão federal (${porUF.BR || 0})</option>`,
+    ...ordemUF.map(u => `<option value="${u}">${u} · ${NOMES_UF[u]} (${porUF[u] || 0})</option>`),
+    `<option value="?">UF não identificada (${porUF["?"] || 0})</option>`].join("");
+  $("uf").value = ufSel;
+
+  const ordem = $("ordem").value;
+  const lista = filtrar(aba).sort((a, b) => {
+    if (ordem === "prazo") {
+      const pa = a.prazo && diasAte(a.prazo) >= 0 ? a.prazo : "9999";
+      const pb = b.prazo && diasAte(b.prazo) >= 0 ? b.prazo : "9999";
+      if (pa !== pb) return pa < pb ? -1 : 1;
+    }
+    return a.publicado < b.publicado ? 1 : -1;
+  });
+  $("contagem").textContent = lista.length === 1 ? "1 resultado" : `${lista.length} resultados`;
+  $("lista").innerHTML = lista.length
+    ? lista.slice(0, 300).map(p => cartao(p, termos)).join("")
+    : `<p class="vazio">${posts.length ? 'Nada com esses filtros. Tente "Todas" na situação, outra UF ou outra palavra.' : "Carregando oportunidades…"}</p>`;
+
+  const partes = [];
+  if (base.atualizado) partes.push(`Lista atualizada em ${quando(base.atualizado)}`);
+  if (ultimaConsulta) partes.push(`conferido no blog às ${hora(ultimaConsulta)}`);
+  if (msgConsulta) partes.push(msgConsulta);
+  $("status").textContent = partes.join(" · ") || (consultando ? "Consultando o blog…" : "");
+}
+
+// ------------------------------------------------------------ eventos
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.aba) { aba = b.dataset.aba; gravar("buscaop_aba", aba); }
+  else if (b.dataset.fav) { marcas.fav[b.dataset.fav] ? delete marcas.fav[b.dataset.fav] : marcas.fav[b.dataset.fav] = 1; gravar("buscaop", marcas); }
+  else if (b.dataset.vis) { marcas.visto[b.dataset.vis] ? delete marcas.visto[b.dataset.vis] : marcas.visto[b.dataset.vis] = 1; gravar("buscaop", marcas); }
+  else return;
+  render();
+});
+$("atualizar").addEventListener("click", () => atualizar({ manual: true }));
+$("uf").addEventListener("change", e => { ufSel = e.target.value; gravar("buscaop_uf", ufSel); render(); });
+["q", "status-filtro", "ordem", "soFav", "ocultarVistos"].forEach(id => $(id).addEventListener("input", render));
+
+// atualiza sozinho a cada 5 minutos e quando a aba volta a ficar visível depois de um tempo
+setInterval(() => { if (!document.hidden) atualizar(); }, CINCO_MIN);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && (!ultimaConsulta || Date.now() - ultimaConsulta > CINCO_MIN)) atualizar();
+});
+
+juntar(); render();
+atualizar();
+</script>
+</body>
+</html>
